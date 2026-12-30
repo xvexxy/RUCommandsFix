@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "rucommandsfix",
+  "version": "1.2.0",
+  "name": "RU/UA Commands Fix",
+  "description": "Corrects Russian and Ukrainian keyboard layouts in manually submitted commands and supports a dot instead of a slash.",
+  "environment": "client",
+  "mixins": ["rucommandsfix.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
