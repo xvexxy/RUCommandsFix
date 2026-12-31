@@ -27,19 +27,37 @@ public final class Fix {
         if (args.isEmpty()) return name;
         String key = name.substring(name.lastIndexOf(':') + 1).toLowerCase(java.util.Locale.ROOT);
         return switch (key) {
-            case "msg","tell","w","m","whisper","pm","r","reply","say","me","mail",
+            case "search","msg","tell","w","m","whisper","pm","r","reply","say","me","mail",
                  "helpop","report","login","l","register","reg","changepassword",
                  "home","sethome","delhome","rename","broadcast","tellraw","teammsg","tm" -> name + args;
             default -> {
                 StringBuilder out = new StringBuilder(name);
                 java.util.regex.Matcher words = java.util.regex.Pattern.compile("\\S+").matcher(args);
                 int pos = 0;
+                int firstArgument = 0;
+                while (firstArgument < args.length() && Character.isWhitespace(args.charAt(firstArgument))) {
+                    firstArgument++;
+                }
                 while (words.find()) {
-                    out.append(args, pos, words.start()).append(fix(words.group()));
+                    String word = fix(words.group());
+                    out.append(args, pos, words.start()).append(word);
                     pos = words.end();
+                    // The first auction subcommand may be typed in either layout.
+                    // Its search query is literal text, so preserve it verbatim.
+                    if (words.start() == firstArgument && isAuctionCommand(key)
+                            && word.equalsIgnoreCase("search")) {
+                        break;
+                    }
                 }
                 yield out.append(args.substring(pos)).toString();
             }
+        };
+    }
+
+    private static boolean isAuctionCommand(String key) {
+        return switch (key) {
+            case "ah", "auction", "auctionhouse", "auc", "market", "shop" -> true;
+            default -> false;
         };
     }
 
