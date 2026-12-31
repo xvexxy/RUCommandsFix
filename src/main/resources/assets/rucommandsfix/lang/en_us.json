@@ -1,0 +1,5 @@
+{
+  "modmenu.nameTranslation.rucommandsfix": "RU/UA Commands Fix",
+  "modmenu.summaryTranslation.rucommandsfix": "Corrects Russian and Ukrainian keyboard layouts in commands.",
+  "modmenu.descriptionTranslation.rucommandsfix": "Corrects Russian and Ukrainian keyboard layouts in commands. Supports a dot instead of a slash and preserves text in item searches and private messages."
+}

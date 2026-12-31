@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "rucommandsfix",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "name": "RU/UA Commands Fix",
-  "description": "Corrects Russian and Ukrainian keyboard layouts in manually submitted commands and supports a dot instead of a slash.",
+  "description": "Corrects Russian and Ukrainian keyboard layouts in commands. Supports a dot instead of a slash and preserves text in item searches and private messages.",
   "environment": "client",
   "mixins": [
     "rucommandsfix.mixins.json"
@@ -12,5 +12,14 @@
     "fabricloader": ">=0.16.0",
     "minecraft": "1.21.11",
     "java": ">=21"
-  }
+  },
+  "authors": [
+    "xvexxy"
+  ],
+  "contact": {
+    "homepage": "https://github.com/xvexxy/RUCommandsFix",
+    "issues": "https://github.com/xvexxy/RUCommandsFix/issues",
+    "sources": "https://github.com/xvexxy/RUCommandsFix"
+  },
+  "icon": "assets/rucommandsfix/icon.png"
 }
